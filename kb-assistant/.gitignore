@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*
+!data/.gitignore
+!data/README.md
+.venv/
+*.tmp
+
+# state runtime model router
+router/state.json

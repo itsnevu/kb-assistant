@@ -1,0 +1,17 @@
+{
+  "chain": [
+    {"id": "recursive/flint-v1.1:free", "role": "chat", "max_ctx": 262000},
+    {"id": "particle-ai/particle-1:free", "role": "chat", "max_ctx": 1050000},
+    {"id": "nvidia/nemotron-3-ultra-550b-a55b:free", "role": "chat", "max_ctx": 1000000},
+    {"id": "baidu/ernie-5.5-flash-preview:free", "role": "chat", "max_ctx": 1020000},
+    {"id": "google/gemma-4-26b-a4b-it:free", "role": "chat", "max_ctx": 262000},
+    {"id": "nvidia/nemotron-3.5-super-vl:free", "role": "chat", "max_ctx": 1000000},
+    {"id": "nvidia/nemotron-3.5-lightning:free", "role": "chat", "max_ctx": 1000000},
+    {"id": "liquid/lfm-3-1.7b:free", "role": "chat", "max_ctx": 262000},
+    {"id": "openrouter/free", "role": "chat", "max_ctx": 200000, "last_resort": true}
+  ],
+  "tool_only_chain": [
+    {"id": "scaledown/toolcall:free", "role": "tool_only", "max_ctx": 1000000}
+  ],
+  "cooldown_seconds": {"429": 60, "5xx": 30, "timeout": 20, "402": 3600}
+}
