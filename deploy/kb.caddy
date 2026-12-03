@@ -1,0 +1,19 @@
+# KB Assistant: web (docker, 127.0.0.1:3150), API FastAPI (docker, 127.0.0.1:8150).
+# Dipasang ke /etc/caddy/sites/kb.caddy, divalidasi, lalu `systemctl reload caddy` (bukan restart).
+kb-37-60-232-191.sslip.io {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		-Server
+		-X-Powered-By
+	}
+	handle_path /api/kb/* {
+		reverse_proxy 127.0.0.1:8150 {
+			flush_interval -1
+		}
+	}
+	handle {
+		reverse_proxy 127.0.0.1:3150
+	}
+}

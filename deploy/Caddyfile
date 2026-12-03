@@ -1,0 +1,16 @@
+# DOMAIN dari file .env di root (mis. kb.namadomain.com) -> HTTPS otomatis.
+# Tanpa domain: ":80" -> akses lewat http://IP-VPS
+{$DOMAIN}
+
+encode gzip
+
+# API langsung ke FastAPI, tanpa buffer agar jawaban chat tetap streaming
+handle_path /api/kb/* {
+	reverse_proxy api:8000 {
+		flush_interval -1
+	}
+}
+
+handle {
+	reverse_proxy web:3000
+}
